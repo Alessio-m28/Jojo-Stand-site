@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les stands de la partie 8</title>
+
+    <style>
+        body {
+            text-align: center;
+            background-image: url("media/Part8-Background.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .part-title {
+            font-size: 40px;
+            margin: 30px;
+            text-shadow: 2px 2px 8px black;
+        }
+
+        .stand-parent {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .stand-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.75);
+            border: 2px solid white;
+            border-radius: 15px;
+            width: 380px;
+            min-height: 650px;
+            padding: 15px;
+        }
+
+        .stand-container h2 {
+            min-height: 55px;
+            font-size: 25px;
+            border-bottom: 2px solid white;
+            width: 100%;
+            padding-bottom: 10px;
+        }
+
+        .image-transition {
+            position: relative;
+            width: 100%;
+            height: 450px;
+        }
+
+        .image-transition img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            left: 0;
+            top: 0;
+            transition: opacity 0.35s;
+        }
+
+        .image-transition img:last-child {
+            opacity: 0;
+        }
+
+        .image-transition:hover img:first-child {
+            opacity: 0;
+        }
+
+        .image-transition:hover img:last-child {
+            opacity: 1;
+        }
+
+        .stand-description {
+            flex-grow: 1;
+            text-align: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid white;
+            width: 100%;
+            line-height: 1.5;
+        }
+
+        .wide-card {
+            flex-basis: 100%;
+            max-width: 1700px;
+            min-height: 600px;
+        }
+
+        .stand-forms {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+
+        .stand-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .stand-form h3 {
+            font-size: 22px;
+        }
+
+        .stand-form .image-transition {
+            height: 350px;
+        }
+
+        .stand-form p {
+            line-height: 1.5;
+        }
+
+        @media (max-width: 750px) {
+            .stand-forms {
+                grid-template-columns: 1fr;
+            }
+
+            .wide-card {
+                min-height: auto;
+            }
+
+            .stand-form .image-transition {
+                height: 300px;
+            }
+        }
+
+        .bouton-accueil {
+            text-decoration: none;
+        }
+
+        .bouton-accueil button {
+            position: relative;
+            min-width: 175px;
+            padding: 20px 32px;
+            border: 2px solid #A5C66B;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #D6D77A, #668B45, #263B2C, #D6D77A);
+            color: white;
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #A5C66B, 0 0 25px #526E3B;
+            transition: all 0.3s ease;
+        }
+
+        .bouton-accueil button:hover {
+            transform: translateY(-6px) scale(1.05);
+            background: linear-gradient(135deg, #D6D77A, #668B45, #263B2C, #D6D77A);
+            border-color: #D6D77A;
+            box-shadow: 0 0 15px #D6D77A, 0 0 35px #A5C66B, 0 0 55px #526E3B;
+        }
+
+        .bouton-accueil button:active {
+            transform: scale(0.96);
+        }
+
+        .bouton-accueil button:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 5px;
+        }
+
+        .bouton-partie-3 {
+            text-decoration: none;
+        }
+
+        .bouton-partie-3 button {
+            position: relative;
+            min-width: 175px;
+            padding: 20px 32px;
+            border: 2px solid #B7A972;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #57508F, #2D2854, #B7A972);
+            color: white;
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #B7A972, 0 0 25px #5C5330;
+            transition: all 0.3s ease;
+        }
+
+        .bouton-partie-3 button:hover {
+            transform: translateY(-6px) scale(1.05);
+            background: linear-gradient(135deg, #57508F, #2D2854, #B7A972);
+            border-color: #af9e5b;
+            box-shadow: 0 0 15px #B7A972, 0 0 35px #B7A972, 0 0 55px #5C5330;
+        }
+
+        .bouton-partie-3 button:active {
+            transform: scale(0.96);
+        }
+
+        .bouton-partie-3 button:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 5px;
+        }
+
+        .bouton-partie-4 {
+            text-decoration: none;
+        }
+
+        .bouton-partie-4 button {
+            position: relative;
+            min-width: 175px;
+            padding: 20px 32px;
+            border: 2px solid #F599A3;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #5E8CB8, #31577A, #F599A3);
+            color: white;
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #F599A3, 0 0 25px #AD5862;
+            transition: all 0.3s ease;
+        }
+
+        .bouton-partie-4 button:hover {
+            transform: translateY(-6px) scale(1.05);
+            background: linear-gradient(135deg, #5E8CB8, #31577A, #F599A3);
+            border-color: #F599A3;
+            box-shadow: 0 0 15px #F599A3, 0 0 35px #F599A3, 0 0 55px #AD5862;
+        }
+
+        .bouton-partie-4 button:active {
+            transform: scale(0.96);
+        }
+
+        .bouton-partie-4 button:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 5px;
+        }
+
+        .bouton-partie-6 {
+            text-decoration: none;
+        }
+
+        .bouton-partie-6 button {
+            position: relative;
+            min-width: 175px;
+            padding: 20px 32px;
+            border: 2px solid #8FAC84;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2F93AD, #1A5A6B, #8FAC84);
+            color: white;
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #8FAC84, 0 0 25px #3B5432;
+            transition: all 0.3s ease;
+        }
+
+        .bouton-partie-6 button:hover {
+            transform: translateY(-6px) scale(1.05);
+            background: linear-gradient(135deg, #2F93AD, #1A5A6B, #8FAC84);
+            border-color: #8FAC84;
+            box-shadow: 0 0 15px #c1e6b5, 0 0 35px #8FAC84, 0 0 55px #3B5432;
+        }
+
+        .bouton-partie-6 button:active {
+            transform: scale(0.96);
+        }
+
+        .bouton-partie-6 button:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 5px;
+        }
+
+        .bouton-partie-7 {
+            text-decoration: none;
+        }
+
+        .bouton-partie-7 button {
+            position: relative;
+            min-width: 175px;
+            padding: 20px 32px;
+            border: 2px solid #7A8B54;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #B1844A, #865226, #7A8B54, #7A8B54);
+            color: white;
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #7A8B54, 0 0 25px #2B4A32;
+            transition: all 0.3s ease;
+        }
+
+        .bouton-partie-7 button:hover {
+            transform: translateY(-6px) scale(1.05);
+            background: linear-gradient(135deg, #B1844A, #75451E, #7A8B54, #7A8B54);
+            border-color: #7A8B54;
+            box-shadow: 0 0 15px #7A8B54, 0 0 35px #7A8B54, 0 0 55px #2B4A32;
+        }
+
+        .bouton-partie-7 button:active {
+            transform: scale(0.96);
+        }
+
+        .bouton-partie-7 button:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 5px;
+        }
+
+        footer {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            color: white;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .boutons-parties {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        @media (max-width: 750px) {
+            .part-title {
+                font-size: 28px;
+            }
+
+            .stand-container {
+                width: 100%;
+            }
+
+            .image-transition {
+                height: 350px;
+            }
+
+            footer {
+                position: static;
+            }
+
+            .boutons-parties button {
+                min-width: 130px;
+                padding: 12px 18px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1 class="part-title">JOJO'S BIZARRE ADVENTURE - PART 8</h1>
+        <h2>JOJOLION</h2>
+    </header>
+
+    <main>
+        <div class="stand-parent">
+
+            <div class="stand-container">
+                <h2>Soft & Wet</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-SoftAndWet-Photo.png" alt="Soft & Wet">
+                    <img src="media/Part8-JosukeHigashikata.webp" alt="Josuke Higashikata">
+                </div>
+                <p class="stand-description">Soft & Wet est le Stand de Josuke Higashikata. Il crée des bulles capables de voler temporairement certaines propriétés aux objets ou aux personnes, comme le son, la friction ou la vue. Sa capacité ultime est appelée Go Beyond.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Paisley Park</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-PaisleyPark-Photo.jpg" alt="Paisley Park">
+                    <img src="media/Part8-YasuhoHirose.png" alt="Yasuho Hirose">
+                </div>
+                <p class="stand-description">Paisley Park est le Stand de Yasuho Hirose. Il l'aide à trouver des informations, à localiser des personnes et à choisir les meilleurs chemins possibles grâce aux appareils électroniques et aux données numériques.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>King Nothing</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-KingNothing-Photo.png" alt="King Nothing">
+                    <img src="media/Part8-NorisukeHigashikata.png" alt="Norisuke Higashikata">
+                </div>
+                <p class="stand-description">King Nothing est le Stand de Norisuke Higashikata IV. Il peut prendre l'apparence de fragments d'objets ou de personnes dont il a mémorisé l'odeur, afin de suivre leur trace.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Nut King Call</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-NutKingCall-Photo.webp" alt="Nut King Call">
+                    <img src="media/Part8-JoshuHigashikata.png" alt="Joshu Higashikata">
+                </div>
+                <p class="stand-description">Nut King Call est le Stand de Joshu Higashikata. Il utilise des boulons et des écrous pour assembler ou désassembler des parties du corps et des objets, comme s'il s'agissait de pièces mécaniques.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Paper Moon King</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-PaperMoonKing-Photo.png" alt="Paper Moon King">
+                    <img src="media/Part8-TsurugiHigashikata.jpg" alt="Tsurugi Higashikata">
+                </div>
+                <p class="stand-description">Paper Moon King est le Stand de Tsurugi Higashikata. Il peut modifier la perception des personnes qui regardent des origamis spécialement pliés, leur faisant confondre les visages et les objets.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>California King Bed</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-CaliforniaKingBed-Photo.webp" alt="California King Bed">
+                    <img src="media/Part8-DaiyaHigashikata.webp" alt="Daiya Higashikata">
+                </div>
+                <p class="stand-description">California King Bed est le Stand de Daiya Higashikata. Il peut voler les souvenirs des personnes qui marchent sur son ombre. Les souvenirs volés prennent la forme de pièces d'échecs.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Walking Heart</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-WalkingHeart-Photo.png" alt="Walking Heart">
+                    <img src="media/Part8-HatoHigashikata.png" alt="Hato Higashikata">
+                </div>
+                <p class="stand-description">Walking Heart est le Stand de Hato Higashikata. Il permet d'allonger les talons de ses chaussures et de les transformer en pointes extrêmement longues et tranchantes.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Speed King</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-SpeedKing-Photo.webp" alt="Speed King">
+                    <img src="media/Part8-JobinHigashikata.webp" alt="Jobin Higashikata">
+                </div>
+                <p class="stand-description">Speed King est le Stand de Jobin Higashikata. Il peut accumuler de la chaleur dans les objets et les personnes qu'il touche, puis libérer cette chaleur pour provoquer de graves brûlures.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Awaking III Leaves</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-AwakingIIILeaves-Photo.png" alt="Awaking III Leaves">
+                    <img src="media/Part8-MitsubaHigashikata.png" alt="Mitsuba Higashikata">
+                </div>
+                <p class="stand-description">Awaking III Leaves est le Stand de Mitsuba Higashikata. Il crée des flèches qui modifient la direction des objets et des personnes qui entrent en contact avec elles, permettant de dévier les mouvements et les attaques.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Space Trucking</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-SpaceTrucking-Photo.png" alt="Space Trucking">
+                    <img src="media/Part8-KaatoHigashikata.webp" alt="Kaato Higashikata">
+                </div>
+                <p class="stand-description">Space Trucking est le Stand de Kaato Higashikata. Il lui permet de stocker des objets dans des cartes à jouer et de les récupérer plus tard, comme s'ils étaient conservés dans une dimension séparée.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Doggy Style</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-DoggyStyle-Photo.webp" alt="Doggy Style">
+                    <img src="media/Part8-RaiMamezuku.png" alt="Rai Mamezuku">
+                </div>
+                <p class="stand-description">Doggy Style est le Stand de Rai Mamezuku. Il lui permet de dérouler et de séparer son corps en longs fils, qu'il peut manipuler pour se déplacer, esquiver des attaques ou attraper ses adversaires.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Fun Fun Fun</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-FunFunFun-Photo.png" alt="Fun Fun Fun">
+                    <img src="media/Part8-OjiroSasame.png" alt="Ojiro Sasame">
+                </div>
+                <p class="stand-description">Fun Fun Fun est le Stand d'Ojiro Sasame. Il peut contrôler les mouvements d'une personne blessée à quatre endroits précis de son corps, à condition que celle-ci se trouve sous son utilisateur.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Born This Way</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-BornThisWay-Photo.webp" alt="Born This Way">
+                    <img src="media/Part8-KeiNijimura.webp" alt="Kei Nijimura">
+                </div>
+                <p class="stand-description">Born This Way est le Stand de Kei Nijimura. Il apparaît lorsqu'une personne ouvre quelque chose et poursuit sa cible à moto. Il produit un froid extrême capable de geler tout ce qui l'entoure.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>I Am a Rock</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-IAmARock-Photo.png" alt="I Am a Rock">
+                    <img src="media/Part8-YotsuyuYagiyama.png" alt="Yotsuyu Yagiyama">
+                </div>
+                <p class="stand-description">I Am a Rock est le Stand de Yotsuyu Yagiyama. Il attire vers une cible des objets contenant du silicium, comme des pierres ou du verre, qui se dirigent vers elle et peuvent la blesser.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Doobie Wah!</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-DoobieWah-Photo.webp" alt="Doobie Wah!">
+                    <img src="media/Part8-AishoDainenjiyama.png" alt="Aisho Dainenjiyama">
+                </div>
+                <p class="stand-description">Doobie Wah! est le Stand d'Aisho Dainenjiyama. Il crée des tornades qui suivent la respiration de leur victime. Plus celle-ci respire rapidement, plus les tornades deviennent dangereuses.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Schott Key No.1</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-SchottKeyNo1-Photo.webp" alt="Schott Key No.1">
+                    <img src="media/Part8-APhexBrothers.png" alt="Frères A. Phex">
+                </div>
+                <p class="stand-description">Schott Key No.1 est l'un des Stands des frères A. Phex. Il fonctionne avec Schott Key No.2 et permet aux deux frères de transférer des objets entre leurs mains.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Schott Key No.2</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-SchottKeyNo2-Photo.png" alt="Schott Key No.2">
+                    <img src="media/Part8-APhexBrothers.png" alt="Frères A. Phex">
+                </div>
+                <p class="stand-description">Schott Key No.2 est l'autre Stand des frères A. Phex. Il fonctionne avec Schott Key No.1 et permet aux deux frères de transférer des objets entre leurs mains.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Vitamin C</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-VitaminC-Photo.webp" alt="Vitamin C">
+                    <img src="media/Part8-TamakiDamo.webp" alt="Tamaki Damo">
+                </div>
+                <p class="stand-description">Vitamin C est le Stand de Tamaki Damo. Il ramollit les corps et les objets que ses empreintes touchent, jusqu'à leur donner une consistance semblable à de la pâte.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Blue Hawaii</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-BlueHawaii-Photo.png" alt="Blue Hawaii">
+                    <img src="media/Part8-Dolomite.png" alt="Dolomite">
+                </div>
+                <p class="stand-description">Blue Hawaii est le Stand de Dolomite. Il infecte une personne et la transforme en poursuivant contrôlé. La victime cherche alors à atteindre la cible désignée et contamine d'autres personnes sur son passage.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Brain Storm</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-BrainStorm-Photo.png" alt="Brain Storm">
+                    <img src="media/Part8-UrbanGuerrilla.png" alt="Urban Guerrilla">
+                </div>
+                <p class="stand-description">Brain Storm est le Stand d'Urban Guerrilla. Il est constitué de minuscules organismes qui s'accrochent à leur victime et s'enfoncent dans son corps pour le détruire de l'intérieur.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Ozon Baby</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-OzonBaby-Photo.png" alt="Ozon Baby">
+                    <img src="media/Part8-PoorTom.png" alt="Poor Tom">
+                </div>
+                <p class="stand-description">Ozon Baby est le Stand de Poor Tom. Il modifie la pression atmosphérique dans une zone donnée. La pression augmente progressivement et peut écraser les personnes qui s'y trouvent.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Doctor Wu</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-DoctorWu-Photo.png" alt="Doctor Wu">
+                    <img src="media/Part8-WuTomoki.png" alt="Wu Tomoki">
+                </div>
+                <p class="stand-description">Doctor Wu est le Stand de Wu Tomoki. Il permet à son utilisateur de désassembler son corps en minuscules fragments ressemblant à des pierres, afin de se déplacer et d'infiltrer des espaces étroits.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Love Love Deluxe</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-LoveLoveDeluxe-Photo.webp" alt="Love Love Deluxe">
+                    <img src="media/Part8-KareraSakunami.jpg" alt="Karera Sakunami">
+                </div>
+                <p class="stand-description">Love Love Deluxe est le Stand de Karera Sakunami. Il lui permet de contrôler les cheveux des autres personnes et de les manipuler à distance comme s'ils étaient les siens.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Killer Queen</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-KillerQueen-Photo.png" alt="Killer Queen">
+                    <img src="media/Part8-YoshikageKira.webp" alt="Yoshikage Kira">
+                </div>
+                <p class="stand-description">Killer Queen est le Stand de Yoshikage Kira. Il peut transformer des objets en bombes capables d'exploser au contact. Il possède également une capacité liée à Sheer Heart Attack.</p>
+            </div>
+
+            <div class="stand-container">
+                <h2>Wonder of U</h2>
+                <div class="image-transition">
+                    <img src="media/Part8-WonderOfU-Photo.png" alt="Wonder of U">
+                    <img src="media/Part8-Tooru.jpg" alt="Tooru">
+                </div>
+                <p class="stand-description">Wonder of U est le Stand de Tooru. Il provoque des calamités contre toute personne qui tente de le poursuivre ou de s'approcher de lui. Même les accidents les plus improbables deviennent extrêmement dangereux.</p>
+            </div>
+
+        </div>
+
+        <br><br><br><br><br>
+
+    </main>
+
+    <footer>
+        <br>
+        <div class="boutons-parties">
+
+            <a href="index.html" class="bouton-accueil">
+                <button type="button">Accueil</button>
+            </a>
+
+            <a href="Partie 3.html" class="bouton-partie-3">
+                <button type="button">PARTIE 3</button>
+            </a>
+
+            <a href="Partie 4.html" class="bouton-partie-4">
+                <button type="button">PARTIE 4</button>
+            </a>
+
+            <a href="Partie 6.html" class="bouton-partie-6">
+                <button type="button">PARTIE 6</button>
+            </a>
+
+            <a href="Partie 7.html" class="bouton-partie-7">
+                <button type="button">PARTIE 7</button>
+            </a>
+
+        </div>
+        <br>
+    </footer>
+
+</body>
+</html>
