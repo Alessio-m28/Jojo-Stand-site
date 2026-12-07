@@ -141,6 +141,7 @@
         /*Accueil*/
         .bouton-accueil {
             text-decoration: none;
+            padding: 10px;
         }
         .bouton-accueil button {
             position: relative;
@@ -177,6 +178,7 @@
         /*Partie 3*/
         .bouton-partie-3 {
             text-decoration: none;
+            padding: 10px;
         }
         .bouton-partie-3 button {
             position: relative;
@@ -214,6 +216,7 @@
         /*Partie 4*/
         .bouton-partie-4 {
             text-decoration: none;
+            padding: 10px;
         }
         .bouton-partie-4 button {
             position: relative;
@@ -250,6 +253,7 @@
         /*Partie 5*/
         .bouton-partie-5 {
             text-decoration: none;
+            padding: 10px;
         }
         .bouton-partie-5 button {
             position: relative;
@@ -286,6 +290,7 @@
         /*Partie 7*/
         .bouton-partie-7 {
             text-decoration: none;
+            padding: 10px;
         }
         .bouton-partie-7 button {
             position: relative;
@@ -316,6 +321,44 @@
         }
 
         .bouton-partie-7 button:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 5px;
+        }
+
+        /*Partie 8*/
+        .bouton-partie-8 {
+            text-decoration: none;
+            padding: 10px;
+        }
+        .bouton-partie-8 button {
+            position: relative;
+            min-width: 175px;
+            padding: 20px 32px;
+            border: 2px solid #F8A1E8;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #53A599,#64cebe, #F8A1E8, #F8A1E8);
+            color: white;
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #F8A1E8, 0 0 25px #914E85;
+            transition: all 0.3s ease;
+        }
+
+        .bouton-partie-8 button:hover {
+            transform: translateY(-6px) scale(1.05);
+            background: linear-gradient( 135deg, #53A599,#64cebe, #F8A1E8, #F8A1E8);
+            border-color: #F8A1E8;
+            box-shadow: 0 0 15px #F8A1E8,  0 0 35px #F8A1E8, 0 0 55px #914E85;
+            
+        }
+
+        .bouton-partie-8 button:active {
+            transform: scale(0.96);
+        }
+
+        .bouton-partie-8 button:focus-visible {
             outline: 3px solid white;
             outline-offset: 5px;
         }
@@ -583,6 +626,9 @@
                 <button type="button">PARTIE 7</button>
             </a>
 
+            <a href="Partie 8.html" class="bouton-partie-8">
+                <button type="button">PARTIE 8</button>
+            </a>
         </div>
         <br>
     </footer>
