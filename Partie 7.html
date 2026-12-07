@@ -149,7 +149,6 @@
         /*Accueil*/
         .bouton-accueil {
             text-decoration: none;
-            padding: 10px;
         }
         .bouton-accueil button {
             position: relative;
@@ -186,7 +185,6 @@
         /*Partie 3*/
         .bouton-partie-3 {
             text-decoration: none;
-            padding: 10px;
         }
         .bouton-partie-3 button {
             position: relative;
@@ -223,7 +221,6 @@
         /*Partie 4*/
         .bouton-partie-4 {
             text-decoration: none;
-            padding: 10px;
         }
         .bouton-partie-4 button {
             position: relative;
@@ -260,7 +257,6 @@
         /*Partie 5*/
         .bouton-partie-5 {
             text-decoration: none;
-            padding: 10px;
         }
         .bouton-partie-5 button {
             position: relative;
@@ -297,7 +293,6 @@
         /*Partie 6*/
         .bouton-partie-6 {
             text-decoration: none;
-            padding: 10px;
         }
         .bouton-partie-6 button {
             position: relative;
@@ -330,45 +325,6 @@
             outline: 3px solid white;
             outline-offset: 5px;
         }
-
-        /*Partie 8*/
-        .bouton-partie-8 {
-            text-decoration: none;
-            padding: 10px;
-        }
-        .bouton-partie-8 button {
-            position: relative;
-            min-width: 175px;
-            padding: 20px 32px;
-            border: 2px solid #F8A1E8;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #53A599,#64cebe, #F8A1E8, #F8A1E8);
-            color: white;
-            font-size: 21px;
-            font-weight: bold;
-            letter-spacing: 2px;
-            cursor: pointer;
-            box-shadow: 0 0 10px #F8A1E8, 0 0 25px #914E85;
-            transition: all 0.3s ease;
-        }
-
-        .bouton-partie-8 button:hover {
-            transform: translateY(-6px) scale(1.05);
-            background: linear-gradient( 135deg, #53A599,#64cebe, #F8A1E8, #F8A1E8);
-            border-color: #F8A1E8;
-            box-shadow: 0 0 15px #F8A1E8,  0 0 35px #F8A1E8, 0 0 55px #914E85;
-            
-        }
-
-        .bouton-partie-8 button:active {
-            transform: scale(0.96);
-        }
-
-        .bouton-partie-8 button:focus-visible {
-            outline: 3px solid white;
-            outline-offset: 5px;
-        }
-
         footer
         {
             position: fixed;
@@ -381,191 +337,6 @@
         }
 
 
-* {
-    box-sizing: border-box;
-}
-
-html {
-    width: 100%;
-    overflow-x: hidden;
-}
-
-body {
-    width: 100%;
-    min-width: 0;
-    margin: 0;
-    overflow-x: hidden;
-}
-
-.stand-parent {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: stretch;
-    width: 100%;
-    gap: 25px;
-    padding: 20px;
-}
-
-.stand-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex: 1 1 320px;
-    width: 100%;
-    max-width: 380px;
-    min-width: 0;
-    min-height: 650px;
-}
-
-.stand-container img {
-    display: block;
-    max-width: 100%;
-    object-fit: contain;
-}
-
-.stand-image {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: clamp(280px, 35vw, 450px);
-}
-
-.stand-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.stand-description {
-    width: 100%;
-    flex-grow: 1;
-    font-size: 16px;
-    line-height: 1.5;
-    overflow-wrap: break-word;
-}
-
-h1 {
-    font-size: clamp(28px, 5vw, 40px);
-}
-
-h2 {
-    font-size: clamp(20px, 3vw, 25px);
-    overflow-wrap: break-word;
-}
-
-/* TABLETTES */
-
-@media screen and (max-width: 900px) {
-    body {
-        padding: 15px;
-    }
-
-    .stand-parent {
-        gap: 20px;
-        padding: 10px;
-    }
-
-    .stand-container {
-        flex-basis: 300px;
-        min-height: 600px;
-    }
-
-    .stand-image {
-        height: 350px;
-    }
-}
-
-/* TELEPHONES */
-
-@media screen and (max-width: 600px) {
-    body {
-        padding: 10px;
-        background-attachment: scroll;
-        background-position: center top;
-    }
-
-    .stand-parent {
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-        padding: 10px 0;
-    }
-
-    .stand-container {
-        flex: none;
-        width: 100%;
-        max-width: 420px;
-        min-height: auto;
-        padding: 12px;
-    }
-
-    .stand-image {
-        height: 320px;
-    }
-
-    .stand-description {
-        flex-grow: 0;
-        margin-top: 12px;
-        padding: 12px 5px 5px;
-        font-size: 15px;
-        line-height: 1.5;
-    }
-
-    h1 {
-        margin: 15px 0;
-        font-size: 28px;
-    }
-
-    h2.stand-contenu {
-        min-height: 45px;
-        font-size: 22px;
-    }
-
-    .accueil button {
-        min-height: 48px;
-        padding: 12px 30px;
-        font-size: 17px;
-    }
-}
-
-/* PETITS TELEPHONES */
-
-@media screen and (max-width: 380px) {
-    body {
-        padding: 6px;
-    }
-
-    .stand-container {
-        padding: 10px;
-    }
-
-    .stand-image {
-        height: 260px;
-    }
-
-    .stand-description {
-        font-size: 14px;
-    }
-
-    h2.stand-contenu {
-        font-size: 20px;
-    }
-}
-
-/* DESACTIVER LES ANIMATIONS DE SURVOL SUR ECRAN TACTILE */
-
-@media (hover: none) {
-    .stand-container:hover {
-        transform: none;
-        box-shadow: none;
-    }
-
-    .stand-container:hover .stand-image img {
-        transform: none;
-    }
-}
 
 
     </style>
@@ -791,9 +562,6 @@ h2 {
                 <button type="button">PARTIE 6</button>
             </a>
 
-            <a href="Partie 8.html" class="bouton-partie-8">
-                <button type="button">PARTIE 8</button>
-            </a>
         </div>
         <br>
     </footer>
